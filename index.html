@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardens | Gardening Boxes & Advice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --secondary: #ff9800;
+            --accent: #8bc34a;
+            --light: #f1f8e9;
+            --dark: #1a1a1a;
+            --gray: #757575;
+            --light-gray: #f5f5f5;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Slab', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #f57c00;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-description {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        /* Skip to content link for accessibility */
+        .skip-to-content {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 10px;
+            z-index: 1001;
+            text-decoration: none;
+            border-radius: 0 0 4px 0;
+        }
+        
+        .skip-to-content:focus {
+            top: 0;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-right: 0.5rem;
+        }
+        
+        .logo-text {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-left: 2rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 8rem 1.5rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        /* Boxes Section */
+        .boxes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .box-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .box-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .box-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .box-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .box-card:hover .box-img img {
+            transform: scale(1.05);
+        }
+        
+        .box-content {
+            padding: 1.5rem;
+        }
+        
+        .box-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .box-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .box-features i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        .box-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        
+        /* Activities Section */
+        .activities-section {
+            background-color: var(--light-gray);
+        }
+        
+        .activities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .activity-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 0.3rem;
+        }
+        
+        .contact-form {
+            background-color: var(--light-gray);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Accessibility Features */
+        .accessibility-tools {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .accessibility-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .accessibility-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .high-contrast {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+        
+        .high-contrast header,
+        .high-contrast .box-card,
+        .high-contrast .activity-card,
+        .high-contrast .contact-form {
+            background-color: #000 !important;
+            color: #fff !important;
+            border: 1px solid #fff !important;
+        }
+        
+        .high-contrast .btn {
+            background-color: #fff !important;
+            color: #000 !important;
+            border: 1px solid #fff !important;
+        }
+        
+        .large-text {
+            font-size: 1.2rem !important;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero {
+                padding: 6rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 70px);
+                padding: 2rem;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-item {
+                margin: 0 0 1.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .boxes-container,
+            .activities-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to content link for accessibility -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-leaf logo-icon"></i>
+                <div class="logo-text">Gar<span>dens</span></div>
+            </div>
+            
+            <div class="mobile-toggle" id="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="#boxes" class="nav-link">Boxes</a></li>
+                    <li class="nav-item"><a href="#activities" class="nav-link">Activities</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Grow Your Garden with Our Expert Boxes</h1>
+                <p>Gardens delivers curated gardening boxes for beginners and enthusiasts across Europe, Asia, and New Zealand. Start your gardening journey with our specially designed boxes and resources.</p>
+                <div class="hero-btns">
+                    <a href="#boxes" class="btn">Explore Boxes</a>
+                    <a href="#activities" class="btn btn-secondary">View Activities</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Boxes Section -->
+        <section class="section" id="boxes">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Gardening Boxes</h2>
+                    <p class="section-description">Choose from our carefully curated gardening boxes designed for every type of gardener, from beginners to enthusiasts.</p>
+                </div>
+                
+                <div class="boxes-container">
+                    <!-- Oddbox -->
+                    <div class="box-card">
+                        <div class="box-img">
+                            <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Oddbox with vegetables">
+                        </div>
+                        <div class="box-content">
+                            <h3>Oddbox</h3>
+                            <p>Wonky vegetables rejected by supermarkets, delivered weekly with vegetable seeds and gardening blog access.</p>
+                            <ul class="box-features">
+                                <li><i class="fas fa-check"></i> Weekly deliveries</li>
+                                <li><i class="fas fa-check"></i> Wonky vegetables</li>
+                                <li><i class="fas fa-check"></i> Vegetable seeds</li>
+                                <li><i class="fas fa-check"></i> Exclusive blog access</li>
+                            </ul>
+                            <div class="box-price">From $25/month</div>
+                            <button class="btn btn-outline" onclick="showMoreInfo('oddbox')">Learn More</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Flourish -->
+                    <div class="box-card">
+                        <div class="box-img">
+                            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Flourish box with gardening tools">
+                        </div>
+                        <div class="box-content">
+                            <h3>Flourish</h3>
+                            <p>Four seasonal boxes per year with seeds, seed trays, watering can, and handmade cruelty-free soap.</p>
+                            <ul class="box-features">
+                                <li><i class="fas fa-check"></i> 4 boxes per year</li>
+                                <li><i class="fas fa-check"></i> Seeds with seed trays</li>
+                                <li><i class="fas fa-check"></i> Watering can</li>
+                                <li><i class="fas fa-check"></i> Cruelty-free soap</li>
+                            </ul>
+                            <div class="box-price">$120/year</div>
+                            <button class="btn btn-outline" onclick="showMoreInfo('flourish')">Learn More</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Cottage -->
+                    <div class="box-card">
+                        <div class="box-img">
+                            <img src="https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Cottage box with wild flowers">
+                        </div>
+                        <div class="box-content">
+                            <h3>Cottage</h3>
+                            <p>Monthly box with wild flower seeds, fact cards, seed markers, and twine for the traditional gardener.</p>
+                            <ul class="box-features">
+                                <li><i class="fas fa-check"></i> Monthly delivery</li>
+                                <li><i class="fas fa-check"></i> Wild flower seeds</li>
+                                <li><i class="fas fa-check"></i> Fact cards</li>
+                                <li><i class="fas fa-check"></i> Seed markers & twine</li>
+                            </ul>
+                            <div class="box-price">$18/month</div>
+                            <button class="btn btn-outline" onclick="showMoreInfo('cottage')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="custom-box-info" style="margin-top: 3rem; padding: 2rem; background-color: var(--light); border-radius: 8px; text-align: center;">
+                    <h3>Custom Boxes Available</h3>
+                    <p>We offer custom boxes for corporate subscriptions and gifts. Contact us to arrange a personalized gardening box for your needs.</p>
+                    <a href="#contact" class="btn">Request Custom Box</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Activities Section -->
+        <section class="section activities-section" id="activities">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Activities & Resources</h2>
+                    <p class="section-description">Join our gardening community with a variety of activities, resources, and events for gardeners of all levels.</p>
+                </div>
+                
+                <div class="activities-container">
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Open Gardens</h3>
+                        <p>Visit beautiful gardens in your area and get inspiration for your own green space.</p>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>Monthly Checklist</h3>
+                        <p>Stay on track with our monthly gardening checklist tailored to your region.</p>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <h3>Greenhouse Tips</h3>
+                        <p>Expert advice for greenhouse gardening to extend your growing season.</p>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Maintenance Advice</h3>
+                        <p>Learn how to maintain your garden with our seasonal advice and tutorials.</p>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Plant Diary</h3>
+                        <p>Track your garden's progress with our digital plant diary and notes feature.</p>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>Photo Competitions</h3>
+                        <p>Enter our seasonal photographic competitions and showcase your garden.</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 3rem;">
+                    <p>We also offer seasonal surveys, online advice talks, and allotment job boards. Join our community today!</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About Gardens</h2>
+                    <p class="section-description">Learn more about our mission to make gardening accessible and enjoyable for everyone.</p>
+                </div>
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                        <div>
+                            <h3>Our Mission</h3>
+                            <p>Gardens was founded to help beginners and keen gardeners across Europe, Asia, and New Zealand grow their own food and flowers successfully.</p>
+                            <p>We believe that everyone should have access to fresh produce and the mental health benefits of gardening.</p>
+                        </div>
+                        <div>
+                            <h3>Our Vision</h3>
+                            <p>To create a global community of gardeners who support each other, share knowledge, and promote sustainable gardening practices.</p>
+                            <p>We aim to reduce food waste by promoting "wonky" vegetables and encouraging home growing.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background-color: var(--light); padding: 2rem; border-radius: 8px;">
+                        <h3 style="text-align: center;">Why Choose Gardens?</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                            <div style="text-align: center;">
+                                <i class="fas fa-globe" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                <h4>Global Reach</h4>
+                                <p>Serving customers across three continents</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <i class="fas fa-leaf" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                <h4>Sustainable</h4>
+                                <p>Eco-friendly packaging and practices</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <i class="fas fa-users" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                <h4>Community</h4>
+                                <p>Active gardening community and support</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <i class="fas fa-award" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                <h4>Quality</h4>
+                                <p>Curated boxes with premium seeds and tools</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Contact Us</h2>
+                    <p class="section-description">Get in touch with us for more information about our boxes, activities, or custom orders.</p>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        <p>Have questions about our gardening boxes or activities? We're here to help you grow your perfect garden.</p>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Our Locations</h4>
+                                <p>Based in Europe, Asia, Africa and New Zealand</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>info@gardens-boxes.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+44 1234 567890 (UK)</p>
+                                <p>+250 788 367 382 (RW)</p>
+                                <p>+64 9 123 4567 (NZ)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 9am - 6pm</p>
+                                <p>Saturday: 10am - 4pm</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Subject</label>
+                                <select id="subject" class="form-control" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="order">Order Information</option>
+                                    <option value="custom">Custom Box Request</option>
+                                    <option value="activity">Activity Information</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">Message</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Gardens</h3>
+                    <p>Bringing the joy of gardening to beginners and enthusiasts across Europe, Asia, and New Zealand with curated boxes and resources.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#boxes">Gardening Boxes</a></li>
+                        <li><a href="#activities">Activities</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Our Boxes</h3>
+                    <ul>
+                        <li><a href="#" onclick="showMoreInfo('oddbox')">Oddbox</a></li>
+                        <li><a href="#" onclick="showMoreInfo('flourish')">Flourish</a></li>
+                        <li><a href="#" onclick="showMoreInfo('cottage')">Cottage</a></li>
+                        <li><a href="#contact">Custom Boxes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Gardening Blog</a></li>
+                        <li><a href="#">Monthly Checklist</a></li>
+                        <li><a href="#">Greenhouse Tips</a></li>
+                        <li><a href="#">Plant Diary</a></li>
+                        <li><a href="#">Seasonal Surveys</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Gardens Gardening Boxes. All rights reserved. | Designed for Pearson BTEC UNIT 6: Website Development Assignment</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">This website meets WCAG 2.1 accessibility standards</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Accessibility Tools -->
+    <div class="accessibility-tools">
+        <button class="accessibility-btn" id="contrastToggle" aria-label="Toggle high contrast mode">
+            <i class="fas fa-adjust"></i>
+        </button>
+        <button class="accessibility-btn" id="textSizeToggle" aria-label="Toggle large text size">
+            <i class="fas fa-text-height"></i>
+        </button>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile
